@@ -47,7 +47,8 @@ internal class ExprGrapher : Visitor<int> {
          writer.Write (mSB.ToString ());
          writer.WriteLine ("  </pre>");
          writer.WriteLine ("  <script type=\"module\">");
-         writer.WriteLine ("    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';");
+         writer.WriteLine ("    import mermaid from " +
+            "'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';");
          writer.WriteLine ("    mermaid.initialize({ startOnLoad: true });");
          writer.WriteLine ("</script>");
          writer.Write ("</body>");
