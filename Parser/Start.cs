@@ -1,4 +1,6 @@
-﻿namespace PSI;
+﻿using Parser;
+
+namespace PSI;
 
 static class Start {
    static void Main () {
@@ -12,8 +14,13 @@ static class Start {
       var sb = node.Accept (new ExprILGen ());
       Console.WriteLine ("\nGenerated code: "); 
       Console.WriteLine (sb);
+
+      ExprGrapher exprGrapher = new ();
+      _ = node.Accept (exprGrapher); // Generate mermaid graph.
+      string filePath = "../Parser/Data/output.html";
+      exprGrapher.WriteToHtmlFile (Expr0,filePath);
    }
 
    static string Expr0 
-      = "(3 + 2) * 4 - 17 * -five * (two + 1 + 4 + 5)";
+      = "(3 + 2) * 50 - 17 * -five * (two + 1 + 4 + 5)";
 }
